@@ -24,6 +24,12 @@ See `style-guide.md` in this directory for examples, the ablation checklist, and
 6. **Keep formatting plain.** Avoid decorative emoji and exclamation marks.
 7. **Verify against code.** Every command, flag, path, environment variable, and return value must exist in the repository. Never invent flags or examples.
 8. **Do not summarize chat history directly into a Skill.** When a user asks to turn a multi-turn session into a reusable `SKILL.md`, do not summarize the full conversation. Ask the human to confirm the minimal constraints that actually changed the outcome, then draft the shortest instructions that enforce them.
+9. **Organize multi-file docs like Linux `Documentation/`.** Separate documentation into small, single-topic files under `Documentation/`:
+   - `Documentation/index.rst` (or `index.md`): top-level map of subsystems.
+   - `Documentation/<subsystem>/`: one `index.rst` plus one file per topic (e.g., `settings.rst`, `conditions.rst`).
+   - `Documentation/doc-guide/`: `index.rst` (how to write/move docs) and `references.rst` (how to reference code behavior).
+   - `Documentation/process/`: coding style, benchmarking, workflow, and agent rules (`coding-style.rst`, `workflow.md`, `subagents.md`).
+10. **Keep `AGENTS.md` as a thin pointer file.** Do not dump full specifications or style guides into `AGENTS.md`. Use 1-2 line sections that link to the relevant file in `Documentation/` and state when to read it.
 
 ## Workflows
 

@@ -42,6 +42,54 @@ Good:
 
 > `nofluff-doc check` 扫描 Markdown 与 RST 文件中的营销用语、客套套话、装饰性表情符号、感叹号以及未处理的占位符。
 
+## Recommended `Documentation/` Layout (Multi-Doc Projects)
+
+Model larger project documentation after the Linux kernel `Documentation/` tree: one top-level index, small single-topic files grouped by subsystem, plus dedicated `doc-guide/` and `process/` directories.
+
+```text
+Documentation/
+├── index.rst                  # Top-level index linking subsystems
+├── <subsystem>/
+│   ├── index.rst              # Subsystem overview and links
+│   ├── <topic-a>.rst          # One narrow topic per file
+│   └── <topic-b>.rst
+├── doc-guide/
+│   ├── index.rst              # How to write, organize, and move docs
+│   └── references.rst         # Conventions for referencing source behavior
+└── process/
+    ├── benchmarking.rst       # Measurement rules (when relevant)
+    ├── coding-style.rst       # Repository coding style
+    ├── subagents.md           # Agent delegation rules (when relevant)
+    └── workflow.md            # Development and review workflow
+```
+
+`.rst` and `.md` can coexist when needed; prefer consistent single-topic files over one monolithic document.
+
+## Thin Router `AGENTS.md` Pattern
+
+Keep `AGENTS.md` short. Route agents to the right document based on what they are changing instead of duplicating prose:
+
+```markdown
+# Working on <Project>
+
+## Code
+
+Follow the [coding style](Documentation/process/coding-style.rst).
+
+## Subsystems
+
+Consult the relevant [subsystem documentation](Documentation/index.rst)
+when changing an interface or its behavior.
+
+Follow the [reference conventions](Documentation/doc-guide/references.rst)
+when documenting behavior derived from the implementation.
+
+## Documentation
+
+Follow the [documentation guide](Documentation/doc-guide/index.rst)
+when writing or moving documentation.
+```
+
 ## Recommended README Structure
 
 1. One-sentence summary of purpose and non-goals
